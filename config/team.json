@@ -1,0 +1,11 @@
+{
+  "group_id": null,
+  "subject": "cybersecurity",
+  "group_name": null,
+  "team_arrangement": "Two students paired; no group name assigned",
+  "members": [
+    {"name": null, "planned_role": "Book metadata, ingestion, chunking, embeddings and index", "actual_contribution": null},
+    {"name": null, "planned_role": "Generation, citation handling, interface and evaluation", "actual_contribution": null}
+  ],
+  "shared_responsibilities": "Cross-review questions, source pages, generated answers, documentation and demonstration"
+}

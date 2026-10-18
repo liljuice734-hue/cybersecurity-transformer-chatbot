@@ -1,0 +1,31 @@
+group_id: LOCAL_TESTING
+subject: cybersecurity
+manifest: data/book_manifest.local.json
+index_dir: data/processed/index
+minimum_books: 1
+chunk_tokens: 180
+overlap_tokens: 30
+embedding:
+  model: sentence-transformers/all-MiniLM-L6-v2
+  revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+generation:
+  model: Qwen/Qwen2.5-0.5B-Instruct
+  revision: 7ae557604adf67be50417f59c2c2f167def9a775
+  architecture: causal
+  max_input_tokens: 3072
+  max_new_tokens: 480
+  max_sources: 4
+  require_cached: true
+  attribution_mode: llm
+retrieval:
+  top_k: 8
+  min_score: 0.35
+  max_question_chars: 1000
+mode: development
+library:
+  auto_sync: true
+  refresh_seconds: 20
+  auto_semantic: true
+coordinator_approval:
+  embedding: false
+  generation: false

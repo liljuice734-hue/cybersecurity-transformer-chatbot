@@ -1,0 +1,15 @@
+# Python 3.11; deliberately conservative baseline, not latest releases.
+PyMuPDF==1.25.3
+sentence-transformers==3.4.1
+faiss-cpu==1.10.0
+transformers==4.48.3
+torch==2.6.0
+streamlit==1.42.0
+pytest==8.3.4
+numpy==1.26.4
+PyYAML==6.0.2
+sentencepiece==0.2.0
+safetensors==0.5.2
+huggingface-hub==0.28.1
+
+filelock==4.2.2

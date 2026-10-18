@@ -1,0 +1,6 @@
+{
+  "status": "not_run_on_approved_books",
+  "reason": "No approved books, official assignment PDF or reviewed gold dataset supplied.",
+  "targets": {"citation_traceability": 1.0, "recall_at_5": 0.8, "human_answer_correctness": 0.8},
+  "results": null
+}
