@@ -26,7 +26,7 @@ def audit(cfg, questions, team, books, report=None):
     gate("Complete book metadata and processing/permission status",summary["complete_core_entries"] == len(books) and not summary["additional_metadata_missing"], "Unknown optional bibliography may be null; verify available details against the actual books")
     gate("Official group ID assigned",bool(team.get("group_id")) and team.get("group_id") == cfg["group_id"] and cfg["group_id"] not in {"LOCAL_TESTING","REPLACE_WITH_GROUP_ID"},"A two-person pair may use a coordinator-assigned ID without a group name")
     gate("Two team members and actual contributions recorded",len(team.get("members",[])) == 2 and all(m.get("name") and m.get("actual_contribution") for m in team.get("members",[])),"Names and contributions must be supplied by the students")
-    gate("Coordinator-approved embedding and generation choices recorded",all(cfg.get("coordinator_approval",{}).get(k) is True for k in ("embedding","generation")),"Exact model commits are pinned; the standard does not nominate their IDs")
+    gate("Project-approved embedding revision recorded",cfg.get("coordinator_approval",{}).get("embedding") is True,"The standard requires the shared approved embedding revision but does not nominate its ID. Local generation must record its exact model/revision; hosted services need separate approval")
     gate("Strict submission configuration",cfg.get("mode") == "submission" and cfg["minimum_books"] >= 15,"Development mode does not qualify as approved submission")
     try:
         reviewed_test=select_questions(questions,"test")

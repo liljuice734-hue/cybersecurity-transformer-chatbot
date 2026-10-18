@@ -4,7 +4,7 @@ Compared with the supplied **130-Group Collaborative Transformer Chatbot Project
 
 | Standard and PDF pages | Current evidence | Remaining action |
 |---|---|---|
-| Book-grounded RAG, pp. 2, 4–5 | Real PDF extraction, page-local chunks, pinned MiniLM embeddings, FAISS, Qwen generation, source verification and refusal | Coordinator must confirm approved model IDs and revisions |
+| Book-grounded RAG, pp. 2, 4–5 | Real PDF extraction, page-local chunks, pinned MiniLM embeddings, FAISS, Qwen generation, source verification and refusal | Coordinator must confirm the shared approved embedding ID/revision; generation configuration is pinned and recorded |
 | At least 15 books, pp. 2–3, 11 | 35 local PDF files, **5 distinct works**; chapter PDFs grouped by work ID | Add at least 10 more distinct suitable books and obtain approval; the blank 15-record template is not a corpus |
 | Bibliography, permissions, processing status, pp. 2–3 | Local manifest preserves verified title/author/edition, identifiers, permission basis, source type and processing fields; diagnostics retain hashes and sparse-page issues | Verify missing publisher/year/URL information where available; inspect equations, tables and figures as well as sparse pages; local access is not approval or redistribution permission |
 | Common passage/retrieval/response interfaces, pp. 4–5 | `retrieve(question: str, top_k: int = 5) -> list`; required metadata travels with passages; answer/sources/insufficient_evidence schema tested | Use official group ID before integration; current LOCAL_TESTING ID is development only |

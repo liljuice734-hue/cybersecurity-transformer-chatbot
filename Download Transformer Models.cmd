@@ -1,15 +1,17 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-if not exist ".venv311\Scripts\python.exe" (
+set "TASK_PYTHON=.venv311\Scripts\python.exe"
+if exist "%USERPROFILE%\Documents\Codex\runtimes\cybersecurity-chatbot-py311\Scripts\python.exe" set "TASK_PYTHON=%USERPROFILE%\Documents\Codex\runtimes\cybersecurity-chatbot-py311\Scripts\python.exe"
+if not exist "%TASK_PYTHON%" (
   echo Python 3.11 environment is missing. See README.md.
   pause
   exit /b 1
 )
 echo Downloading and checking the pinned public models. Completed ranges are resumable.
-".venv311\Scripts\python.exe" -u scripts\model_download.py
+"%TASK_PYTHON%" -u scripts\model_download.py
 if errorlevel 1 goto failed
-".venv311\Scripts\python.exe" -u -m src.index
+"%TASK_PYTHON%" -u -m src.index
 if errorlevel 1 goto failed
 echo Models and semantic index are ready. Refresh the app and choose Semantic search + explanations.
 pause

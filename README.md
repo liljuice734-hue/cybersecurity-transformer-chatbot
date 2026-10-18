@@ -14,7 +14,7 @@ Local textbook question answering with automatic library refresh, plain-language
 
 ## Start the app
 
-Double-click **Start Chatbot.cmd** in this folder. The launcher prefers the installed Python 3.11 environment, prepares local book search and opens Streamlit.
+Double-click **Start Chatbot.cmd** in this folder. The launcher prefers the repaired Python 3.11 environment outside OneDrive, then falls back to a project virtual environment, prepares local book search and opens Streamlit.
 
 ```powershell
 cd "$env:USERPROFILE\OneDrive\Desktop\cybersecurity-chatbot"
@@ -68,7 +68,7 @@ For the final assignment, obtain **at least 15 distinct approved books**, comple
 
 ## Fresh Windows setup
 
-Use 64-bit Python 3.11. The existing Desktop installation uses `.venv311`; these commands reproduce it:
+Use 64-bit Python 3.11. The Desktop launchers now prefer `%USERPROFILE%\Documents\Codex\runtimes\cybersecurity-chatbot-py311`, outside OneDrive. A project-local `.venv311` remains supported; these commands create that fallback environment:
 
 ```powershell
 py -3.11 -m venv .venv311
@@ -130,3 +130,15 @@ Use 64-bit Python 3.11 on Windows or Linux and a multi-core CPU. The assignment'
 Run `python -m src.preflight` for an honest readiness report. It currently exits nonzero because the approved corpus, official pair ID/details, reviewed held-out dataset and final human assessment are incomplete. A group name is not required. Record actual student contributions in `config/team.json`; do not invent approvals or evaluation scores. GitHub Actions runs the automated acceptance suite without downloading models or books.
 
 The supplied standards were reviewed in full. See `docs/standards_audit.md` for the requirement-by-requirement mapping and `docs/dataset_card.md` for the split/review protocol. Fine-tuning and merging remain optional experiments; no adapters have been trained or merged.
+
+To reproduce the preferred Windows runtime outside OneDrive:
+
+```powershell
+$runtimePath = Join-Path $env:USERPROFILE 'Documents\Codex\runtimes\cybersecurity-chatbot-py311'
+py -3.11 -m venv $runtimePath
+& "$runtimePath\Scripts\python.exe" -m pip install -r requirements.txt
+& "$runtimePath\Scripts\python.exe" -m pip check
+& "$runtimePath\Scripts\python.exe" -m pytest -q
+```
+
+Run those commands from the project folder. The launchers discover that location automatically. Virtual environments contain many generated files and should stay outside cloud-synced folders; keep your project and permitted books on Desktop if desired. The repaired local runtime was installed from cached pinned wheels.

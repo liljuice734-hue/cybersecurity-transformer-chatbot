@@ -27,6 +27,7 @@ docs/third_party.md
 docs/transformer_explanation.md
 docs/verification.md
 evaluation/report.json
+evaluation/software_report.json
 experiments/lora/README.md
 pytest.ini
 requirements-resolved.txt

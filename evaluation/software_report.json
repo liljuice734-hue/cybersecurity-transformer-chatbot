@@ -1,0 +1,35 @@
+{
+  "status": "software_checks_verified_final_benchmark_pending",
+  "date": "2026-10-18",
+  "automated_tests": {
+    "passed": 82,
+    "warnings": 5,
+    "environment": "GitHub Actions ubuntu-latest, Python 3.11",
+    "dependency_installation": "passed",
+    "pip_check": "No broken requirements found",
+    "run_url": "https://github.com/liljuice734-hue/cybersecurity-transformer-chatbot/actions/runs/39156400919",
+    "commit": "b7580045d1f58bf84e9f46ce140db52f8910ccd1"
+  },
+  "local_corpus": {
+    "pdf_files": 35,
+    "distinct_books": 5,
+    "coordinator_approved_books": 0,
+    "keyword_excerpts": 9867,
+    "semantic_passages": 13970
+  },
+  "benchmark": {
+    "validation_drafts": 35,
+    "test_candidates": 40,
+    "reviewed_test_questions": 0,
+    "recall_at_5": null,
+    "human_answer_correctness": null,
+    "human_citation_support": null,
+    "human_groundedness": null
+  },
+  "limitations": [
+    "Unit and integration tests do not establish final textbook benchmark accuracy.",
+    "Final test candidates are unreviewed and must remain unused for prompt tuning.",
+    "The final approved corpus, official pair ID and human evaluation are pending.",
+    "Software test fixtures include synthetic evidence; the separate live model smoke checks are development-only."
+  ]
+}
